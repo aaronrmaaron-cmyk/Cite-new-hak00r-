@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-zinc-950 text-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RBX Hak00r</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { scroll-behavior: smooth; overscroll-behavior: none; padding-top: 200px; padding-bottom: 80px; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .script-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #27272a;
+      background: #111113;
+      cursor: pointer;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+    .script-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #1a1a1a url('https://via.placeholder.com/180?text=Image') center/cover;
+    }
+    .script-card .content { padding: 12px; }
+    .script-card .title { font-weight: bold; font-size: 1rem; margin-bottom: 4px; }
+    .script-card .desc { color: #a1a1aa; font-size: 0.8125rem; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+
+<!-- Navbar -->
+<div class="bg-zinc-950 border-b border-zinc-800 py-4 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col gap-4">
+    <div class="flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-blue-500">RBX <span class="text-white">Hak00r</span></h1>
+      <a href="https://discord.gg/FaKezYbC7" target="_blank" class="text-blue-400 hover:text-blue-300">
+        <i class="fa-brands fa-discord text-3xl"></i>
+      </a>
+    </div>
+
+    <input id="searchInput" type="text" placeholder="Rechercher un script..." class="w-full bg-zinc-800 border border-zinc-700 rounded-full px-5 py-3 text-base focus:outline-none focus:border-blue-500">
+  </div>
+</div>
+
+<main class="flex-1 max-w-7xl mx-auto px-4 py-6">
+
+  <!-- Catégories -->
+  <section class="mb-8">
+    <h3 class="font-bold text-xl mb-4">Catégories</h3>
+    <div class="flex overflow-x-auto gap-3 pb-3 scrollbar-hide snap-x snap-mandatory">
+      <button onclick="filterByCategory('all')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Tous</button>
+      <button onclick="filterByCategory('Blox Fruits')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Blox Fruits</button>
+      <button onclick="filterByCategory('Doors')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Doors</button>
+      <button onclick="filterByCategory('Pet Simulator')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Pet Simulator</button>
+      <button onclick="filterByCategory('Universal')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Universal</button>
+      <button onclick="filterByCategory('Brookhaven RP')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Brookhaven RP</button>
+      <button onclick="filterByCategory('Blade Ball')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Blade Ball</button>
+      <button onclick="filterByCategory('Da Hood')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Da Hood</button>
+      <button onclick="filterByCategory('Dress To Impress')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Dress To Impress</button>
+      <button onclick="filterByCategory('Fisch')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Fisch</button>
+      <button onclick="filterByCategory('Adopt Me!')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Adopt Me!</button>
+      <button onclick="filterByCategory('Murder Mystery 2')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Murder Mystery 2</button>
+      <button onclick="filterByCategory('Jailbreak')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Jailbreak</button>
+      <button onclick="filterByCategory('Tower of Hell')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Tower of Hell</button>
+      <button onclick="filterByCategory('Royale High')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Royale High</button>
+      <button onclick="filterByCategory('Phantom Forces')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">Phantom Forces</button>
+      <button onclick="filterByCategory('BedWars')" class="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-base snap-start">BedWars</button>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <section>
+    <h2 class="text-2xl font-bold mb-5">Scripts</h2>
+    <div id="scriptsGrid" class="grid grid-cols-2 gap-4"></div>
+  </section>
+</main>
+
+<!-- Modal Détail -->
+<div id="detailModal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4">
+  <div class="bg-zinc-900 rounded-2xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto relative">
+    <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="absolute top-4 right-4 text-3xl text-zinc-400 hover:text-white">×</button>
+
+    <img id="detailImage" class="w-full h-56 object-cover rounded-xl mb-4">
+    <h2 id="detailTitle" class="text-2xl font-bold mb-2"></h2>
+    <span id="detailCategory" class="text-xs bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full mb-3 inline-block"></span>
+    <p id="detailDesc" class="text-zinc-300 mb-6"></p>
+
+    <div class="bg-zinc-800 rounded-xl p-4">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-sm text-zinc-400">Script Lua</span>
+        <button onclick="copyCode()" class="text-green-400 hover:text-green-300 text-sm font-medium flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copier
+        </button>
+      </div>
+      <pre id="detailCode" class="text-xs font-mono text-green-300 overflow-auto max-h-64 p-2"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+// SCRIPTS (tous les précédents + le nouveau Mivora Hub)
+let scripts = [
+  { title: "Redz Hub V3", description: "Auto Farm, Mirage, Race V4, Auto Raid", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-RulJd070HCzi57ahYyCFFFKO66p7pM_b5FtLIsrHNPcVIEatQeEZYDo&s", category: "Blox Fruits", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/REDzHUB/BloxFruits/main/redz9999'))()" },
+  { title: "Infinity Yield", description: "Fly, Noclip, Speed, Invisible, Admin", image: "https://raw.githubusercontent.com/EdgeIY/infinityyield/master/icon.png", category: "Universal", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infinityyield/master/source'))()" },
+  { title: "Hop Hub Doors", description: "ESP, God Mode, Auto Win, Entity Finder", image: "https://www.roblox-scripter.com/wp-content/uploads/elementor/thumbs/doors-aussie-wire-r1jckeei2vkmhz9pxolgu1opi9h5bvmjjcv872u4z0.webp", category: "Doors", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/HopHub/Doors/main/HopHub.lua'))()" },
+  { title: "Tbao Hub", description: "Auto Farm Level 2550, Fruit Sniper", image: "https://xenoscripts.com/uploads/images/68e212962838a-tbao-hub-hypershoot-script.png", category: "Blox Fruits", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/tbao143/tbao/main/Tbao.lua'))()" },
+  { title: "Blade Ball Parry", description: "Perfect Parry, Aimbot, Visuals", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJNDhgnYPL26vdCC3WC7HfD2FwvGGjjUfX7sijigfogVaF1skslfyu-oI&s", category: "Blade Ball", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/BladeBall/Parry/main/Perfect.lua'))()" },
+  { title: "Da Hood God Mode", description: "Invisible, Infinite Ammo, Teleport", image: "https://i.ytimg.com/vi/D6vVAT6YjXM/hq720.jpg", category: "Da Hood", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/DaHood/GodMode/main/Main.lua'))()" },
+  { title: "Dress To Impress Auto", description: "Auto Vote, Perfect Outfit, Speed", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW8lJ96VEctyKHTsFS9ZqAMaKLv0f6nr4GGEblonjDOVKakALnBquv3Q8o&s", category: "Dress To Impress", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/DTI/Auto/main/Main.lua'))()" },
+  { title: "Fisch Auto Farm", description: "Auto Fish, Rare Fish, Sell All", image: "https://i.ytimg.com/vi/H0NzFYu5Hs8/hq720.jpg", category: "Fisch", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/Fisch/AutoFarm/main/Main.lua'))()" },
+  { title: "Adopt Me! Auto", description: "Auto Hatch, Auto Sell, Infinite Money", image: "https://i.ytimg.com/vi/DRCZlXe-sS4/maxresdefault.jpg", category: "Adopt Me!", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/AdoptMe/Auto/main/Main.lua'))()" },
+  { title: "Murder Mystery 2 ESP", description: "Murder ESP, Sheriff ESP, Wallhack", image: "https://i.ytimg.com/vi/zu2GUIKm8wI/hq720.jpg", category: "Murder Mystery 2", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/MM2/ESP/main/Main.lua'))()" },
+  { title: "Jailbreak God Mode", description: "Infinite Cash, Fly, Teleport, NoClip", image: "https://i.ytimg.com/vi/MELU08x43nQ/hq720.jpg", category: "Jailbreak", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/Jailbreak/God/main/Main.lua'))()" },
+  { title: "Brookhaven Admin", description: "Fly, Noclip, Teleport, Give Items", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_kFrdcCLJNV8UQQjNgZKy2RPkncAi9HpQd2XQMATabDResQDdze4X-q_P&s", category: "Brookhaven RP", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/BrookhavenAdmin/main.lua'))()" },
+  { title: "Phantom Forces Aimbot", description: "Aimbot, ESP, No Recoil", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnG1EbdizVvSx5Eq2m_r_WB1-xygeSe0KdSvxBSM3ONGAJ9VxVVnrS71k&s", category: "Phantom Forces", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/PF/Aimbot/main/Main.lua'))()" },
+  { title: "BedWars Auto Farm", description: "Auto Bed, Auto Farm, Infinite Money", image: "https://i.ytimg.com/vi/17lVb6Y0smw/maxresdefault.jpg", category: "BedWars", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/BedWars/Auto/main/Main.lua'))()" },
+  { title: "Royale High Auto", description: "Auto Farm, Infinite Diamonds", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_kFrdcCLJNV8UQQjNgZKy2RPkncAi9HpQd2XQMATabDResQDdze4X-q_P&s", category: "Royale High", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/RH/Auto/main/Main.lua'))()" },
+  { title: "Ban Hammer", description: "A hammer that bans players instantly + teleport feature", image: "https://i.ytimg.com/vi/rgCi6xckW9k/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGH8gJSglMA8=&rs=AOn4CLCfwgSDCpeYwpqNA235T87_zD-wZAl", category: "Universal", code: 'loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Ban-Hammer-Script-58232"))()' },
+  { title: "All Seeing Hand", description: "Hand that does everything for you automatically", image: "https://tse4.mm.bing.net/th/id/OIP.YLDYLVGTbP6ToK6Bh9T_2gHaEK?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3", category: "Universal", code: 'loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-All-seeing-hand-45834"))()' },
+  { title: "OP Instant Grab", description: "OP auto money auto grab auto rebirth auto speed auto trade and more!", image: "https://tse3.mm.bing.net/th/id/OIP.VhPApTgialdKNf5BAscVyQHaEK?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3", category: "Universal", code: 'loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/7980fbdf25c18c0b6c30fd17cc6b3b4d.lua"))()' },
+  { title: "Best Script OP KEYLESS UNRELEASED FEATURES", description: "say .cmds to use or use command bar 150 commands script", image: "https://i.ytimg.com/vi/rjv2N4NFUaY/maxresdefault.jpg", category: "Universal", code: 'loadstring(game:HttpGet("https://pastes.io/raw/function"))()' },
+  { title: "6FootScripts (Free)", description: "Solo Hunters 🐉 [UPD] Features: - Auto Dungeon Farm - Auto-Scale Difficulty - Auto Quest - Kill Aura - Auto Open Chest - Auto Pickup Drops - Auto-Stat - Auto-Sell - Auto-Buy Merchant Shop - Prioritize Red Gates - Auto Select Portal", image: "https://th.bing.com/th?id=OIF.N5zkp2c%2fic%2fR6WQ0zMyV1w&cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3", category: "Universal", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/SlamminPig/6FootScripts/refs/heads/main/Scripts/SoloHunters.lua'))();" },
+  { title: "REWORK Hexagon Client", description: "Brookhaven 🏡RP - 📜 Included features:\n\n• 💀 Troll Options: ESP Players, Glue Player, Teleportation, View Player, Headsit, Invisibility Toggle and more 🔥.\n\n• ⭐ Premium Pass Unlocked: Free Speed/Turbo car, All Limiteds Items, All VIP Particles ⚡.\n\n• 🛡️ Protection Options: Anti-Lag, Anti-Bug, Anti-Sit, Anti-Duplicate Tools, Anti-Bring, Noclip + Void Protection, Anti-Ban/Kick 💥.\n\n• 👕 Customization Options: Copy Avatar function, Advanced Character Editor, Advanced Animation Editor ✏️.\n\n- And much more, No Key/Free Script ❤️🌹.\n\n- Join our Discord server to stay up to date on all the latest news, talk to our community or make a suggestion 🫶🏻.\n\n- Script in development stage, If you wish to contribute to the project, it would be greatly appreciated, thank you so much ❤️.", image: "https://i.ytimg.com/vi/nA76gcpDZtc/maxresdefault.jpg", category: "Brookhaven RP", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/nxvap/hexagon/refs/heads/main/brookhaven"))()' },
+  { 
+    title: "gui hak00r", 
+    description: "best script gui hacke backdoor f3x prison life autre jeux universal scriipt", 
+    image: "https://tse1.mm.bing.net/th/id/OIP.Z2wFGtKV8fizbN_23t36gwHaE7?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3", 
+    category: "Universal", 
+    code: `-- 🔥 INTRO hak00r
+do
+    local TweenService = game:GetService("TweenService")
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "hak00rIntro"
+    gui.IgnoreGuiInset = true
+    gui.ResetOnSpawn = false
+    gui.Parent = game.CoreGui
+
+    local frame = Instance.new("Frame", gui)
+    frame.Size = UDim2.new(1,0,1,0)
+    frame.BackgroundColor3 = Color3.fromRGB(120,0,0)
+    frame.BackgroundTransparency = 0.1
+
+    local text = Instance.new("TextLabel", frame)
+    text.Size = UDim2.new(1,0,1,0)
+    text.BackgroundTransparency = 1
+    text.Text = "hak00r"
+    text.TextColor3 = Color3.fromRGB(255,50,50)
+    text.Font = Enum.Font.GothamBlack
+    text.TextScaled = true
+    text.TextTransparency = 1
+
+    TweenService:Create(text, TweenInfo.new(0.7), {TextTransparency=0}):Play()
+    task.wait(2)
+    gui:Destroy()
+end
+
+-- OrionLib
+local OrionLib = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/DozeIsOkLol/UILibarySource/refs/heads/main/Orion"
+))()
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Camera = workspace.CurrentCamera
+local LocalPlayer = Players.LocalPlayer
+
+-- WINDOW
+local Window = OrionLib:MakeWindow({
+    Name = "hak00r",
+    HidePremium = false,
+    SaveConfig = true,
+    ConfigFolder = "hak00r"
+})
+
+-- ⚡ ACTIONS
+local MainTab = Window:MakeTab({Name="⚡ Actions",Icon="rbxassetid://4483345998",PremiumOnly=false})
+MainTab:AddButton({Name="Test Serveur",Callback=function()
+    game:GetService("ReplicatedStorage"):WaitForChild("ActionEvent"):FireServer("Test")
+end})
+
+-- 👀 ESP
+local ESPTab=Window:MakeTab({Name="👀 ESP",Icon="rbxassetid://4483345998",PremiumOnly=false})
+local ESPEnabled=false
+local ESPObjects={}
+local function CreateESP(player)
+    if player==LocalPlayer then return end
+    local text=Drawing.new("Text")
+    text.Size=14;text.Color=Color3.fromRGB(255,0,0)
+    text.Center=true;text.Outline=true;text.Visible=false
+    ESPObjects[player]=text
+end
+for _,p in pairs(Players:GetPlayers()) do CreateESP(p) end
+Players.PlayerAdded:Connect(CreateESP)
+Players.PlayerRemoving:Connect(function(p) if ESPObjects[p] then ESPObjects[p]:Remove() ESPObjects[p]=nil end end)
+RunService.RenderStepped:Connect(function()
+    for p,text in pairs(ESPObjects) do
+        if ESPEnabled and p.Character and p.Character:FindFirstChild("HumanoidRootPart") and p.Character:FindFirstChild("Humanoid") and p.Character.Humanoid.Health>0 then
+            local pos,onScreen=Camera:WorldToViewportPoint(p.Character.HumanoidRootPart.Position)
+            if onScreen then text.Position=Vector2.new(pos.X,pos.Y) text.Text=p.Name text.Visible=true else text.Visible=false end
+        else text.Visible=false end
+    end
+end)
+ESPTab:AddToggle({Name="ESP Joueurs",Default=false,Callback=function(v) ESPEnabled=v end})
+
+-- 🎯 AIMBOT
+local AimbotTab=Window:MakeTab({Name="🎯 Aimbot",Icon="rbxassetid://4483345998",PremiumOnly=false})
+AimbotTab:AddButton({Name="Syrex Aimbot",Callback=function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Joshingtonn123/JoshScript/refs/heads/main/SyrexhubSniperOrDie"))()
+end})
+
+-- 🚪 BACKDOOR
+local BackdoorTab=Window:MakeTab({Name="🚪 Backdoor",Icon="rbxassetid://4483345998",PremiumOnly=false})
+BackdoorTab:AddButton({Name="TrowHack",Callback=function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Trowscript-backdoor-63356"))()
+end})
+
+BackdoorTab:AddButton({
+    Name = "hak00r serversid",
+    Callback = function()
+        OrionLib:MakeNotification({
+            Name = "hak00r SS",
+            Content = "Chargement de hak00r serversid...",
+            Time = 4
+        })
+
+        local success, errorMsg = pcall(function()
+            loadstring(game:HttpGet(
+                "https://raw.githubusercontent.com/aaronrmaaron-cmyk/hak00r-serversid/refs/heads/main/hak00rSS.lua",
+                true
+            ))()
+        end)
+
+        if success then
+            OrionLib:MakeNotification({
+                Name = "Succès",
+                Content = "hak00r serversid chargé !",
+                Time = 5
+            })
+        else
+            OrionLib:MakeNotification({
+                Name = "Erreur",
+                Content = "Échec : " .. tostring(errorMsg),
+                Time = 6
+            })
+        end
+    end
+})
+
+-- 🌙 99 NUIT
+local NightTab=Window:MakeTab({Name="🌙 99 Nuit",Icon="rbxassetid://4483345998",PremiumOnly=false})
+NightTab:AddButton({Name="99 Nuit Script",Callback=function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua",true))()
+end})
+
+-- 🧱 F3X
+local F3XTab=Window:MakeTab({Name="🧱 F3X",Icon="rbxassetid://4483345998",PremiumOnly=false})
+F3XTab:AddButton({Name="F3X Violet Beast",Callback=function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Reposted-Bliss-ultimate-f3x-gui-v5-87781"))()
+end})
+
+-- 👥 TP PLAYER
+local TPTab=Window:MakeTab({Name="👥 TP Player",Icon="rbxassetid://4483345998",PremiumOnly=false})
+local FollowRunning=false
+local FollowTime=5
+local Offset=3
+
+TPTab:AddToggle({
+    Name="Follow tous les joueurs (5s + si mort)",
+    Default=false,
+    Callback=function(v)
+        FollowRunning=v
+        if v then
+            OrionLib:MakeNotification({
+                Name = "TP Follow",
+                Content = "Activé : changement toutes les 5s ou si la cible meurt",
+                Time = 5
+            })
+            
+            task.spawn(function()
+                while FollowRunning do
+                    for _,plr in pairs(Players:GetPlayers()) do
+                        if not FollowRunning then break end
+                        if plr == LocalPlayer then continue end
+                        
+                        local targetChar = plr.Character
+                        if not targetChar then continue end
+                        
+                        local targetHRP = targetChar:FindFirstChild("HumanoidRootPart")
+                        local targetHum = targetChar:FindFirstChild("Humanoid")
+                        if not targetHRP or not targetHum then continue end
+                        
+                        local startTime = tick()
+                        
+                        while FollowRunning do
+                            local timePassed = tick() - startTime
+                            local isDead = targetHum.Health <= 0
+                            
+                            if timePassed >= FollowTime or isDead then
+                                if isDead then
+                                    OrionLib:MakeNotification({
+                                        Name = "Changement",
+                                        Content = plr.Name .. " est mort → nouvelle cible",
+                                        Time = 3
+                                    })
+                                end
+                                break
+                            end
+                            
+                            local myChar = LocalPlayer.Character
+                            if not myChar then break end
+                            
+                            local myHRP = myChar:FindFirstChild("HumanoidRootPart")
+                            if not myHRP then break end
+                            
+                            local behind = targetHRP.Position - targetHRP.CFrame.LookVector * Offset
+                            myHRP.CFrame = CFrame.lookAt(behind, targetHRP.Position)
+                            
+                            for _,part in pairs(myChar:GetDescendants()) do
+                                if part:IsA("BasePart") then
+                                    part.Transparency = 1
+                                    part.CanCollide = false
+                                elseif part:IsA("Decal") or part:IsA("Texture") then
+                                    part.Transparency = 1
+                                end
+                            end
+                            
+                            RunService.RenderStepped:Wait()
+                        end
+                    end
+                    
+                    task.wait(0.5)
+                end
+                
+                local myChar = LocalPlayer.Character
+                if myChar then
+                    for _,part in pairs(myChar:GetDescendants()) do
+                        if part:IsA("BasePart") then
+                            part.Transparency = 0
+                            part.CanCollide = true
+                        elseif part:IsA("Decal") or part:IsA("Texture") then
+                            part.Transparency = 0
+                        end
+                    end
+                end
+                
+                OrionLib:MakeNotification({
+                    Name = "TP Follow",
+                    Content = "Désactivé - visibilité restaurée",
+                    Time = 4
+                })
+            end)
+        end
+    end
+})
+
+-- 🚔 Prison Life
+local PrisonTab = Window:MakeTab({Name="🚔 Prison Life",Icon="rbxassetid://4483345998",PremiumOnly=false})
+PrisonTab:AddButton({Name="Prison Life OP",Callback=function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Prison-Life-crooks33*cript1-106305"))()
+end})
+
+-- 🧠 Steal a brainrot
+local StealTab = Window:MakeTab({Name="🧠 Steal a brainrot",Icon="rbxassetid://4483345998",PremiumOnly=false})
+StealTab:AddButton({Name="gui steal à brainrot",Callback=function()
+    loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/469095d9d52d9e123298c64aeb62005f.lua"))()
+end})
+
+-- 🔧 Admin
+local AdminTab = Window:MakeTab({Name="🔧 Admin",Icon="rbxassetid://4483345998",PremiumOnly=false})
+
+AdminTab:AddButton({
+    Name = "Nameless admin",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Nameless-admin-v250-script-87765"))()
+    end
+})
+
+AdminTab:AddButton({
+    Name = "Quirky cmd",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-QuirkyCMD-FE-admin-26049"))()
+    end
+})
+
+-- 💬 DISCORD
+local DiscordTab=Window:MakeTab({Name="💬 Discord",Icon="rbxassetid://9056951434",PremiumOnly=false})
+DiscordTab:AddButton({Name="📋 Copier le Discord",Callback=function()
+    if setclipboard then setclipboard("https://discord.gg/FaKezYbC7") end
+    OrionLib:MakeNotification({Name="hak00r",Content="Discord copié !",Time=3})
+end})
+
+OrionLib:Init()`
+  },
+
+  // NOUVEAU SCRIPT AJOUTÉ : Mivora Hub pour Street Life Remastered
+  { 
+    title: "Mivora Hub", 
+    description: "[💘] Street Life Remastered\n\n+ Added Walkspeed\n+ Added Fly\n+ Added Buy weapons, Buy ammo, Buy items, Aimbot\n+ Added Visuals, (Rainbow Vehicle, Rainbow Character)\n+ Added deposit and withdraw ATM\n+ Added spawn honda & Spawn Cyber\n+ Added Vehicle fly up to 200 speed\n+ Added ESP (not working and lags game)\n+ Added Hitbox Expander\n+ Added autofarm Stats\n+ Added Automop and auto boxjob\n+ Added Server hop (dont work)\n+ Added Join by job id (works)\n+ Added Change Level (Visual)\n+ Added Change username (Visual)\n+ Added infinite stamin\n+ Added infinite ammo", 
+    image: "https://tse1.mm.bing.net/th/id/OIP.X60NpYqg1-P0qMwyyYcbngHaEK?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3", 
+    category: "Universal", 
+    code: 'loadstring(game:HttpGet("https://api.junkie-development.de/api/v1/luascripts/public/3c6896c41ac85ebe381a87bc621e8f0ae5f0eea69fd004d7129a3d840aebdf30/download"))()' 
+  }
+];
+
+// === RENDU ===
+function renderScripts(filtered = scripts) {
+  const grid = document.getElementById('scriptsGrid');
+  grid.innerHTML = '';
+  filtered.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'script-card';
+    div.innerHTML = `
+      <img src="${s.image}" alt="${s.title}" onerror="this.src='https://via.placeholder.com/180x180/111113/ffffff?text=${encodeURIComponent(s.title)}'">
+      <div class="content">
+        <h3 class="title">${s.title}</h3>
+        <p class="desc">${s.description}</p>
+      </div>
+    `;
+    div.onclick = () => openDetail(s);
+    grid.appendChild(div);
+  });
+}
+
+// === DÉTAIL MODAL ===
+function openDetail(s) {
+  document.getElementById('detailImage').src = s.image;
+  document.getElementById('detailImage').onerror = function() { this.src = 'https://via.placeholder.com/600x400/111113/ffffff?text=Image+non+disponible'; };
+  document.getElementById('detailTitle').textContent = s.title;
+  document.getElementById('detailCategory').textContent = s.category;
+  document.getElementById('detailDesc').textContent = s.description;
+  document.getElementById('detailCode').textContent = s.code || "-- Pas de code disponible --";
+  document.getElementById('detailModal').classList.remove('hidden');
+}
+
+function copyCode() {
+  const code = document.getElementById('detailCode').textContent;
+  navigator.clipboard.writeText(code);
+  alert("Code copié !");
+}
+
+// === RECHERCHE ===
+document.getElementById('searchInput').addEventListener('input', e => {
+  const term = e.target.value.toLowerCase();
+  const filtered = scripts.filter(s => 
+    s.title.toLowerCase().includes(term) || 
+    s.description.toLowerCase().includes(term) ||
+    s.category.toLowerCase().includes(term)
+  );
+  renderScripts(filtered);
+});
+
+// === FILTRE CATÉGORIES ===
+function filterByCategory(cat) {
+  if (cat === 'all') {
+    renderScripts(scripts);
+  } else {
+    renderScripts(scripts.filter(s => s.category === cat));
+  }
+}
+
+// Init
+renderScripts();
+</script>
+
+</body>
+</html>
